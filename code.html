@@ -1,0 +1,3348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethics Play - Student Login</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6a5af9;
+            --secondary: #d66efd;
+            --accent: #ff6b8b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #51cf66;
+            --warning: #ffd43b;
+            --info: #4dabf7;
+        }
+
+        body {
+            background: linear-gradient(135deg, #8f94fb 0%, #4e54c8 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .login-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .login-logo img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        .login-logo h1 {
+            color: var(--primary);
+            margin-top: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .login-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(106, 90, 249, 0.2);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            background: #5a4cd9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 90, 249, 0.4);
+        }
+
+        .login-footer {
+            margin-top: 1.5rem;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .demo-credentials {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            text-align: left;
+            border-left: 4px solid var(--info);
+        }
+
+        .demo-credentials h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-credentials p {
+            margin: 0.25rem 0;
+            font-size: 0.9rem;
+        }
+
+        .error-message {
+            color: #dc3545;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .success-message {
+            color: #155724;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Rest of the existing styles remain the same */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .user-profile img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(rgba(78, 84, 200, 0.9), rgba(143, 148, 251, 0.9)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3') center/cover;
+            color: white;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light);
+        }
+
+        .btn-large {
+            font-size: 1.2rem;
+            padding: 1rem 2rem;
+        }
+
+        .modules-section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: white;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab:hover {
+            transform: scale(1.05);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 4px solid transparent;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+            border-color: var(--accent);
+        }
+
+        .module-image {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .module-content {
+            padding: 1.5rem;
+        }
+
+        .module-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .module-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .module-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--success);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .puzzles-section, .test-section, .riddles-section, .interactive-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 3rem 0;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .puzzle-card, .test-card, .riddle-card, .interactive-card {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .puzzle-card:hover, .test-card:hover, .riddle-card:hover, .interactive-card:hover {
+            transform: translateX(5px) scale(1.02);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            border-color: var(--info);
+        }
+
+        .puzzle-icon, .test-icon, .riddle-icon, .interactive-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .puzzle-content h3, .test-content h3, .riddle-content h3, .interactive-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .test-stats {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .score-value {
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .score-message {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .achievements {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .achievement {
+            width: 60px;
+            height: 60px;
+            background: var(--warning);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: white;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Module Detail Page Styles */
+        .module-detail, .puzzle-detail, .riddle-detail, .test-detail, .interactive-detail {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--secondary);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-container iframe, .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .quiz-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px dashed #e9ecef;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .quiz-question h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+        }
+
+        .option.selected {
+            background: var(--info);
+            color: white;
+        }
+
+        .option.correct {
+            background: var(--success);
+            color: white;
+        }
+
+        .option.incorrect {
+            background: var(--accent);
+            color: white;
+        }
+
+        .submit-quiz {
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .puzzle-description, .riddle-description, .interactive-description {
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .terminology {
+            background: #f0f8ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--info);
+        }
+
+        .solution-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px dashed #e9ecef;
+        }
+
+        .solution-btn {
+            margin-top: 1rem;
+        }
+
+        .solution {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid var(--success);
+        }
+
+        .puzzle-options, .test-options, .interactive-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .puzzle-option, .test-option, .interactive-option {
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .puzzle-option:hover, .test-option:hover, .interactive-option:hover {
+            background: #f8f9fa;
+            border-color: var(--info);
+        }
+
+        .puzzle-option.selected, .test-option.selected, .interactive-option.selected {
+            background: var(--info);
+            color: white;
+            border-color: var(--info);
+        }
+
+        .puzzle-option.correct, .test-option.correct, .interactive-option.correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .puzzle-option.incorrect, .test-option.incorrect, .interactive-option.incorrect {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .puzzle-result, .test-result, .interactive-result {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        /* Interactive Session Styles */
+        .interactive-session {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 5px solid var(--primary);
+        }
+
+        .session-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .session-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .session-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .session-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .interactive-game {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .game-cell {
+            width: 90px;
+            height: 90px;
+            background: var(--light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .game-cell:hover {
+            background: #e9ecef;
+        }
+
+        .game-cell.selected {
+            background: var(--info);
+            color: white;
+        }
+
+        .game-status {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .drag-drop-area {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .drag-container, .drop-container {
+            flex: 1;
+            min-height: 200px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px dashed #dee2e6;
+        }
+
+        .drag-item {
+            background: white;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            cursor: grab;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+        }
+
+        .drag-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .drag-item:active {
+            cursor: grabbing;
+        }
+
+        .drop-zone {
+            min-height: 150px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px dashed #adb5bd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            transition: all 0.2s ease;
+        }
+
+        .drop-zone.active {
+            border-color: var(--primary);
+            background: rgba(106, 90, 249, 0.1);
+        }
+
+        .drop-zone.correct {
+            border-color: var(--success);
+            background: rgba(81, 207, 102, 0.1);
+        }
+
+        .drop-zone.incorrect {
+            border-color: var(--accent);
+            background: rgba(255, 107, 139, 0.1);
+        }
+
+        /* Discussion Section Styles */
+        .discussion-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .discussion-question {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .discussion-question h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .discussion-answers {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .discussion-answer {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--info);
+        }
+
+        /* React Animation Classes */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .bounce-in {
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .zoom-in {
+            animation: zoomIn 0.5s ease-out;
+        }
+
+        .rotate-in {
+            animation: rotateIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            70% { transform: scale(0.9); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes rotateIn {
+            from { transform: rotate(-180deg) scale(0.3); opacity: 0; }
+            to { transform: rotate(0) scale(1); opacity: 1; }
+        }
+
+        /* Progress Animation */
+        .progress-animation {
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            top: 0;
+            opacity: 0;
+            z-index: 10000;
+        }
+
+        .confetti:nth-child(1) { left: 10%; animation: confettiFall 5s ease-in 0s infinite; }
+        .confetti:nth-child(2) { left: 20%; animation: confettiFall 5s ease-in 0.5s infinite; background: var(--primary); }
+        .confetti:nth-child(3) { left: 30%; animation: confettiFall 5s ease-in 1s infinite; background: var(--secondary); }
+        .confetti:nth-child(4) { left: 40%; animation: confettiFall 5s ease-in 1.5s infinite; background: var(--success); }
+        .confetti:nth-child(5) { left: 50%; animation: confettiFall 5s ease-in 2s infinite; background: var(--warning); }
+        .confetti:nth-child(6) { left: 60%; animation: confettiFall 5s ease-in 2.5s infinite; background: var(--info); }
+        .confetti:nth-child(7) { left: 70%; animation: confettiFall 5s ease-in 3s infinite; background: var(--accent); }
+        .confetti:nth-child(8) { left: 80%; animation: confettiFall 5s ease-in 3.5s infinite; background: var(--primary); }
+        .confetti:nth-child(9) { left: 90%; animation: confettiFall 5s ease-in 4s infinite; background: var(--secondary); }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Interactive Animations */
+        .interactive-area {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .interactive-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .interactive-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .character {
+            position: absolute;
+            z-index: 5;
+            pointer-events: none;
+            transition: transform 0.3s ease;
+        }
+
+        .character.interactive {
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .character.interactive:hover {
+            transform: scale(1.1);
+        }
+
+        .monkey {
+            width: 80px;
+            height: 80px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/616/616430.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: monkeyRun 25s linear infinite;
+        }
+
+        .elephant {
+            width: 100px;
+            height: 100px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/616/616408.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: elephantWalk 30s linear infinite;
+            bottom: 10%;
+        }
+
+        .lion {
+            width: 90px;
+            height: 90px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/616/616412.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: lionRun 20s linear infinite;
+            bottom: 15%;
+        }
+
+        .robot {
+            width: 70px;
+            height: 70px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/2593/2593813.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: robotMove 35s linear infinite;
+            top: 20%;
+        }
+
+        .car {
+            width: 80px;
+            height: 50px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/744/744465.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: carDrive 40s linear infinite;
+            bottom: 5%;
+        }
+
+        .ball {
+            width: 50px;
+            height: 50px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/2583/2583434.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: ballBounce 15s ease-in-out infinite;
+            top: 30%;
+        }
+
+        .rocket {
+            width: 60px;
+            height: 100px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/2583/2583434.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: rocketFly 50s linear infinite;
+            top: 10%;
+        }
+
+        .bubble {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            position: absolute;
+            animation: bubbleFloat 8s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        .bubble:hover {
+            transform: scale(1.2);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .bubble:after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+        }
+
+        .draggable {
+            cursor: grab;
+            user-select: none;
+        }
+
+        .draggable:active {
+            cursor: grabbing;
+        }
+
+        .dancing {
+            animation: dance 1s ease-in-out infinite;
+        }
+
+        .spinning {
+            animation: spin 2s linear infinite;
+        }
+
+        .jumping {
+            animation: jump 0.5s ease-in-out infinite;
+        }
+
+        @keyframes monkeyRun {
+            0% { transform: translateX(-100px) scaleX(1); }
+            49% { transform: translateX(calc(100vw + 100px)) scaleX(1); }
+            50% { transform: translateX(calc(100vw + 100px)) scaleX(-1); }
+            99% { transform: translateX(-100px) scaleX(-1); }
+            100% { transform: translateX(-100px) scaleX(1); }
+        }
+
+        @keyframes elephantWalk {
+            0% { transform: translateX(-150px) scaleX(1); }
+            49% { transform: translateX(calc(100vw + 150px)) scaleX(1); }
+            50% { transform: translateX(calc(100vw + 150px)) scaleX(-1); }
+            99% { transform: translateX(-150px) scaleX(-1); }
+            100% { transform: translateX(-150px) scaleX(1); }
+        }
+
+        @keyframes lionRun {
+            0% { transform: translateX(-120px) scaleX(1); }
+            49% { transform: translateX(calc(100vw + 120px)) scaleX(1); }
+            50% { transform: translateX(calc(100vw + 120px)) scaleX(-1); }
+            99% { transform: translateX(-120px) scaleX(-1); }
+            100% { transform: translateX(-120px) scaleX(1); }
+        }
+
+        @keyframes robotMove {
+            0% { transform: translateX(-200px) scaleX(1); }
+            49% { transform: translateX(calc(100vw + 200px)) scaleX(1); }
+            50% { transform: translateX(calc(100vw + 200px)) scaleX(-1); }
+            99% { transform: translateX(-200px) scaleX(-1); }
+            100% { transform: translateX(-200px) scaleX(1); }
+        }
+
+        @keyframes carDrive {
+            0% { transform: translateX(-180px) scaleX(1); }
+            49% { transform: translateX(calc(100vw + 180px)) scaleX(1); }
+            50% { transform: translateX(calc(100vw + 180px)) scaleX(-1); }
+            99% { transform: translateX(-180px) scaleX(-1); }
+            100% { transform: translateX(-180px) scaleX(1); }
+        }
+
+        @keyframes ballBounce {
+            0% { transform: translateX(-100px) translateY(0); }
+            10% { transform: translateX(100px) translateY(-50px); }
+            20% { transform: translateX(300px) translateY(0); }
+            30% { transform: translateX(500px) translateY(-50px); }
+            40% { transform: translateX(700px) translateY(0); }
+            50% { transform: translateX(900px) translateY(-50px); }
+            60% { transform: translateX(1100px) translateY(0); }
+            70% { transform: translateX(1300px) translateY(-50px); }
+            80% { transform: translateX(1500px) translateY(0); }
+            90% { transform: translateX(1700px) translateY(-50px); }
+            100% { transform: translateX(1900px) translateY(0); }
+        }
+
+        @keyframes rocketFly {
+            0% { transform: translateX(-100px) translateY(0) rotate(0deg); }
+            25% { transform: translateX(25vw) translateY(-100px) rotate(10deg); }
+            50% { transform: translateX(50vw) translateY(0) rotate(0deg); }
+            75% { transform: translateX(75vw) translateY(-150px) rotate(-10deg); }
+            100% { transform: translateX(100vw) translateY(0) rotate(0deg); }
+        }
+
+        @keyframes bubbleFloat {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes jump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .interactive-panel {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            background: white;
+            border-radius: 15px;
+            padding: 1rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            z-index: 60;
+            width: 200px;
+            display: none;
+        }
+
+        .interactive-panel h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .animation-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-btn {
+            padding: 0.5rem;
+            background: var(--info);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .control-btn:hover {
+            background: var(--primary);
+        }
+
+        /* Add a video error message style */
+        .video-error {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            color: var(--dark);
+            text-align: center;
+            padding: 2rem;
+        }
+       
+        .video-error i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .puzzle-card, .test-card, .riddle-card, .interactive-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .grade-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .character {
+                display: none;
+            }
+
+            .interactive-area {
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .interactive-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Login Component
+        const LoginPage = ({ onLogin }) => {
+            const [registerNumber, setRegisterNumber] = useState('');
+            const [password, setPassword] = useState('');
+            const [error, setError] = useState('');
+            const [isLoading, setIsLoading] = useState(false);
+
+            // Predefined student credentials
+            const studentCredentials = [
+                { registerNumber: '2024001', password: 'student123', name: 'Rahul Sharma', grade: '5th Grade' },
+                { registerNumber: '2024002', password: 'student123', name: 'Priya Patel', grade: '4th Grade' },
+                { registerNumber: '2024003', password: 'student123', name: 'Arjun Kumar', grade: '6th Grade' },
+                { registerNumber: '2024004', password: 'student123', name: 'Sneha Reddy', grade: '3rd Grade' },
+                { registerNumber: '2024005', password: 'student123', name: 'Vikram Singh', grade: '5th Grade' },
+                { registerNumber: 'admin', password: 'admin123', name: 'Teacher Admin', grade: 'Teacher' }
+            ];
+
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                setError('');
+                setIsLoading(true);
+
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                const user = studentCredentials.find(
+                    cred => cred.registerNumber === registerNumber && cred.password === password
+                );
+
+                if (user) {
+                    onLogin(user);
+                } else {
+                    setError('Invalid register number or password. Please try again.');
+                }
+                setIsLoading(false);
+            };
+
+            const fillDemoCredentials = (regNo, pwd) => {
+                setRegisterNumber(regNo);
+                setPassword(pwd);
+            };
+
+            return (
+                <div className="login-container">
+                    <div className="login-box fade-in">
+                        <div className="login-logo">
+                            <img src="https://thumbs.dreamstime.com/b/monkey-riding-elephant-back-cute-cartoon-characters-funny-ape-mascot-smiling-game-book-personages-portrait-mammal-297385456.jpg" alt="Ethics Play Logo" />
+                            <h1>Ethics Play</h1>
+                        </div>
+                        <h2 className="login-title">Student Login</h2>
+                       
+                        {error && <div className="error-message">{error}</div>}
+                       
+                        <form onSubmit={handleSubmit}>
+                            <div className="form-group">
+                                <label htmlFor="registerNumber">Register Number</label>
+                                <input
+                                    type="text"
+                                    id="registerNumber"
+                                    className="form-control"
+                                    placeholder="Enter your register number"
+                                    value={registerNumber}
+                                    onChange={(e) => setRegisterNumber(e.target.value)}
+                                    required
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label htmlFor="password">Password</label>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    className="form-control"
+                                    placeholder="Enter your password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    required
+                                />
+                            </div>
+                            <button
+                                type="submit"
+                                className="login-btn"
+                                disabled={isLoading}
+                            >
+                                {isLoading ? 'Logging in...' : 'Login'}
+                            </button>
+                        </form>
+
+                        <div className="demo-credentials">
+                            <h4>Demo Login Credentials:</h4>
+                            <p><strong>Student 1:</strong> 2024001 / student123</p>
+                            <p><strong>Student 2:</strong> 2024002 / student123</p>
+                            <p><strong>Teacher:</strong> admin / admin123</p>
+                            <div style={{marginTop: '10px', display: 'flex', gap: '10px', flexWrap: 'wrap'}}>
+                                <button
+                                    className="btn-secondary"
+                                    style={{padding: '5px 10px', fontSize: '12px'}}
+                                    onClick={() => fillDemoCredentials('2024001', 'student123')}
+                                >
+                                    Fill Student 1
+                                </button>
+                                <button
+                                    className="btn-secondary"
+                                    style={{padding: '5px 10px', fontSize: '12px'}}
+                                    onClick={() => fillDemoCredentials('2024002', 'student123')}
+                                >
+                                    Fill Student 2
+                                </button>
+                                <button
+                                    className="btn-secondary"
+                                    style={{padding: '5px 10px', fontSize: '12px'}}
+                                    onClick={() => fillDemoCredentials('admin', 'admin123')}
+                                >
+                                    Fill Teacher
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="login-footer">
+                            <p>Ethics Learning Platform - VIGNAN</p>
+                            <p style={{fontSize: '0.8rem', marginTop: '5px'}}>Learn values through stories & fun activities</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Interactive Animations Component
+        const InteractiveAnimations = () => {
+            const [showPanel, setShowPanel] = useState(false);
+            const [animationsActive, setAnimationsActive] = useState(true);
+            const [bubbles, setBubbles] = useState([]);
+            const [interactiveMode, setInteractiveMode] = useState(false);
+
+            // Add bubbles randomly
+            useEffect(() => {
+                if (!animationsActive) return;
+
+                const interval = setInterval(() => {
+                    if (bubbles.length < 10) {
+                        setBubbles(prev => [
+                            ...prev,
+                            {
+                                id: Date.now() + Math.random(),
+                                left: Math.random() * 90 + 5,
+                                delay: Math.random() * 5
+                            }
+                        ]);
+                    }
+                }, 2000);
+
+                return () => clearInterval(interval);
+            }, [animationsActive, bubbles.length]);
+
+            // Remove bubbles after animation
+            useEffect(() => {
+                const interval = setInterval(() => {
+                    if (bubbles.length > 0) {
+                        setBubbles(prev => prev.slice(1));
+                    }
+                }, 9000);
+
+                return () => clearInterval(interval);
+            }, [bubbles.length]);
+
+            const togglePanel = () => {
+                setShowPanel(!showPanel);
+            };
+
+            const toggleAnimations = () => {
+                setAnimationsActive(!animationsActive);
+            };
+
+            const toggleInteractiveMode = () => {
+                setInteractiveMode(!interactiveMode);
+            };
+
+            const makeCharactersDance = () => {
+                const characters = document.querySelectorAll('.character');
+                characters.forEach(char => {
+                    char.classList.add('dancing');
+                    setTimeout(() => {
+                        char.classList.remove('dancing');
+                    }, 3000);
+                });
+            };
+
+            const makeCharactersJump = () => {
+                const characters = document.querySelectorAll('.character');
+                characters.forEach(char => {
+                    char.classList.add('jumping');
+                    setTimeout(() => {
+                        char.classList.remove('jumping');
+                    }, 2000);
+                });
+            };
+
+            const popBubble = (id) => {
+                setBubbles(prev => prev.filter(bubble => bubble.id !== id));
+            };
+
+            return (
+                <>
+                    <div className="interactive-area">
+                        <button
+                            className="interactive-btn"
+                            onClick={togglePanel}
+                            title="Animation Controls"
+                        >
+                            <i className="fas fa-magic"></i>
+                        </button>
+                        {animationsActive && (
+                            <button
+                                className="interactive-btn"
+                                onClick={toggleInteractiveMode}
+                                title="Interactive Mode"
+                                style={{background: interactiveMode ? 'var(--success)' : 'var(--warning)'}}
+                            >
+                                <i className="fas fa-hand-pointer"></i>
+                            </button>
+                        )}
+                    </div>
+
+                    {showPanel && (
+                        <div className="interactive-panel">
+                            <h3>Fun Controls</h3>
+                            <div className="animation-controls">
+                                <button
+                                    className="control-btn"
+                                    onClick={toggleAnimations}
+                                >
+                                    {animationsActive ? 'Pause Animations' : 'Play Animations'}
+                                </button>
+                                <button
+                                    className="control-btn"
+                                    onClick={makeCharactersDance}
+                                >
+                                    Make Characters Dance
+                                </button>
+                                <button
+                                    className="control-btn"
+                                    onClick={makeCharactersJump}
+                                >
+                                    Make Characters Jump
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {animationsActive && bubbles.map(bubble => (
+                        <div
+                            key={bubble.id}
+                            className="bubble"
+                            style={{
+                                left: `${bubble.left}%`,
+                                bottom: '0%',
+                                animationDelay: `${bubble.delay}s`
+                            }}
+                            onClick={() => popBubble(bubble.id)}
+                        ></div>
+                    ))}
+                </>
+            );
+        };
+
+        // Character Animations Component
+        const CharacterAnimations = ({ interactiveMode }) => {
+            const [dragging, setDragging] = useState(null);
+            const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+
+            const handleMouseDown = (e, id) => {
+                if (!interactiveMode) return;
+               
+                setDragging(id);
+                const rect = e.target.getBoundingClientRect();
+                setDragOffset({
+                    x: e.clientX - rect.left,
+                    y: e.clientY - rect.top
+                });
+               
+                e.target.style.zIndex = 100;
+                e.target.classList.add('draggable');
+            };
+
+            const handleMouseMove = (e) => {
+                if (!dragging || !interactiveMode) return;
+               
+                const element = document.getElementById(dragging);
+                if (element) {
+                    element.style.left = `${e.clientX - dragOffset.x}px`;
+                    element.style.top = `${e.clientY - dragOffset.y}px`;
+                    element.style.animation = 'none';
+                }
+            };
+
+            const handleMouseUp = () => {
+                if (!dragging) return;
+               
+                const element = document.getElementById(dragging);
+                if (element) {
+                    element.classList.remove('draggable');
+                    element.style.zIndex = 5;
+                }
+                setDragging(null);
+            };
+
+            useEffect(() => {
+                if (interactiveMode) {
+                    document.addEventListener('mousemove', handleMouseMove);
+                    document.addEventListener('mouseup', handleMouseUp);
+                }
+
+                return () => {
+                    document.removeEventListener('mousemove', handleMouseMove);
+                    document.removeEventListener('mouseup', handleMouseUp);
+                };
+            }, [dragging, interactiveMode]);
+
+            return (
+                <div className="character-animations">
+                    <div
+                        id="monkey"
+                        className={`character monkey ${interactiveMode ? 'interactive' : ''}`}
+                        style={{ top: '10%' }}
+                        onMouseDown={(e) => handleMouseDown(e, 'monkey')}
+                    ></div>
+                    <div
+                        id="elephant"
+                        className={`character elephant ${interactiveMode ? 'interactive' : ''}`}
+                        style={{ top: '20%' }}
+                        onMouseDown={(e) => handleMouseDown(e, 'elephant')}
+                    ></div>
+                    <div
+                        id="lion"
+                        className={`character lion ${interactiveMode ? 'interactive' : ''}`}
+                        style={{ top: '30%' }}
+                        onMouseDown={(e) => handleMouseDown(e, 'lion')}
+                    ></div>
+                    <div
+                        id="robot"
+                        className={`character robot ${interactiveMode ? 'interactive' : ''}`}
+                        style={{ top: '40%' }}
+                        onMouseDown={(e) => handleMouseDown(e, 'robot')}
+                    ></div>
+                    <div
+                        id="car"
+                        className={`character car ${interactiveMode ? 'interactive' : ''}`}
+                        style={{ top: '50%' }}
+                        onMouseDown={(e) => handleMouseDown(e, 'car')}
+                    ></div>
+                    <div
+                        id="ball"
+                        className={`character ball ${interactiveMode ? 'interactive' : ''}`}
+                        style={{ top: '60%' }}
+                        onMouseDown={(e) => handleMouseDown(e, 'ball')}
+                    ></div>
+                    <div
+                        id="rocket"
+                        className={`character rocket ${interactiveMode ? 'interactive' : ''}`}
+                        style={{ top: '70%' }}
+                        onMouseDown={(e) => handleMouseDown(e, 'rocket')}
+                    ></div>
+                </div>
+            );
+        };
+
+        // Confetti Component
+        const Confetti = () => {
+            return (
+                <div className="confetti-container">
+                    {[...Array(9)].map((_, i) => (
+                        <div key={i} className="confetti"></div>
+                    ))}
+                </div>
+            );
+        };
+
+        // Animated Progress Bar Component
+        const AnimatedProgressBar = ({ percentage, duration = 1500 }) => {
+            const [width, setWidth] = useState(0);
+           
+            useEffect(() => {
+                const timer = setTimeout(() => {
+                    setWidth(percentage);
+                }, 300);
+                return () => clearTimeout(timer);
+            }, [percentage]);
+
+            return (
+                <div className="progress-bar">
+                    <div
+                        className="progress progress-animation"
+                        style={{ width: `${width}%` }}
+                    ></div>
+                </div>
+            );
+        };
+
+        // Animated Module Card Component
+        const AnimatedModuleCard = ({ module, onClick, delay = 0 }) => {
+            const [isVisible, setIsVisible] = useState(false);
+
+            useEffect(() => {
+                const timer = setTimeout(() => {
+                    setIsVisible(true);
+                }, delay);
+                return () => clearTimeout(timer);
+            }, [delay]);
+
+            return (
+                <div
+                    className={`module-card slide-up ${isVisible ? 'visible' : ''}`}
+                    style={{
+                        animationDelay: `${delay}ms`,
+                        opacity: isVisible ? 1 : 0
+                    }}
+                    onClick={() => onClick(module.id)}
+                    data-module={module.id}
+                >
+                    <div
+                        className="module-image"
+                        style={{ backgroundImage: `url(${module.image})` }}
+                    ></div>
+                    <div className="module-content">
+                        <h3>{module.title}</h3>
+                        <p>{module.description}</p>
+                        <div className="module-meta">
+                            <span><i className="far fa-clock"></i> {module.stories}</span>
+                            <span><i className="far fa-play-circle"></i> {module.type}</span>
+                        </div>
+                        <AnimatedProgressBar percentage={module.progress} />
+                    </div>
+                </div>
+            );
+        };
+
+        // Animated Button Component
+        const AnimatedButton = ({ children, onClick, type = 'primary', size = 'medium', className = '' }) => {
+            const [isAnimating, setIsAnimating] = useState(false);
+
+            const handleClick = (e) => {
+                setIsAnimating(true);
+                setTimeout(() => setIsAnimating(false), 600);
+                if (onClick) onClick(e);
+            };
+
+            return (
+                <button
+                    className={`btn ${type === 'secondary' ? 'btn-secondary' : ''} ${
+                        size === 'large' ? 'btn-large' : ''
+                    } ${isAnimating ? 'shake' : ''} ${className}`}
+                    onClick={handleClick}
+                >
+                    {children}
+                </button>
+            );
+        };
+
+        // Floating Achievement Component
+        const FloatingAchievement = ({ icon, title, delay = 0 }) => {
+            const [isVisible, setIsVisible] = useState(false);
+
+            useEffect(() => {
+                const timer = setTimeout(() => {
+                    setIsVisible(true);
+                }, delay);
+                return () => clearTimeout(timer);
+            }, [delay]);
+
+            return (
+                <div
+                    className={`achievement floating ${isVisible ? 'visible' : ''}`}
+                    style={{ animationDelay: `${delay}ms` }}
+                    title={title}
+                >
+                    <i className={icon}></i>
+                </div>
+            );
+        };
+
+        // Puzzle Card Component
+        const PuzzleCard = ({ puzzle, onClick, delay = 0 }) => {
+            const [isVisible, setIsVisible] = useState(false);
+
+            useEffect(() => {
+                const timer = setTimeout(() => {
+                    setIsVisible(true);
+                }, delay);
+                return () => clearTimeout(timer);
+            }, [delay]);
+
+            return (
+                <div
+                    className={`puzzle-card slide-up ${isVisible ? 'visible' : ''}`}
+                    style={{
+                        animationDelay: `${delay}ms`,
+                        opacity: isVisible ? 1 : 0
+                    }}
+                    onClick={() => onClick(puzzle.id)}
+                    data-puzzle={puzzle.id}
+                >
+                    <div className="puzzle-icon">
+                        <i className="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div className="puzzle-content">
+                        <h3>{puzzle.title}</h3>
+                        <p>{puzzle.description}</p>
+                        <div className="test-stats">
+                            <div className="stat"><i className="far fa-clock"></i> {puzzle.time}</div>
+                            <div className="stat"><i className="fas fa-brain"></i> {puzzle.difficulty}</div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Riddle Card Component
+        const RiddleCard = ({ riddle, onClick, delay = 0 }) => {
+            const [isVisible, setIsVisible] = useState(false);
+
+            useEffect(() => {
+                const timer = setTimeout(() => {
+                    setIsVisible(true);
+                }, delay);
+                return () => clearTimeout(timer);
+            }, [delay]);
+
+            return (
+                <div
+                    className={`riddle-card slide-up ${isVisible ? 'visible' : ''}`}
+                    style={{
+                        animationDelay: `${delay}ms`,
+                        opacity: isVisible ? 1 : 0
+                    }}
+                    onClick={() => onClick(riddle.id)}
+                    data-riddle={riddle.id}
+                >
+                    <div className="riddle-icon">
+                        <i className="fas fa-brain"></i>
+                    </div>
+                    <div className="riddle-content">
+                        <h3>{riddle.title}</h3>
+                        <p>{riddle.description}</p>
+                        <div className="test-stats">
+                            <div className="stat"><i className="far fa-lightbulb"></i> {riddle.difficulty}</div>
+                            <div className="stat"><i className="far fa-clock"></i> {riddle.time}</div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Interactive Card Component
+        const InteractiveCard = ({ interactive, onClick, delay = 0 }) => {
+            const [isVisible, setIsVisible] = useState(false);
+
+            useEffect(() => {
+                const timer = setTimeout(() => {
+                    setIsVisible(true);
+                }, delay);
+                return () => clearTimeout(timer);
+            }, [delay]);
+
+            return (
+                <div
+                    className={`interactive-card slide-up ${isVisible ? 'visible' : ''}`}
+                    style={{
+                        animationDelay: `${delay}ms`,
+                        opacity: isVisible ? 1 : 0
+                    }}
+                    onClick={() => onClick(interactive.id)}
+                    data-interactive={interactive.id}
+                >
+                    <div className="interactive-icon">
+                        <i className={interactive.icon}></i>
+                    </div>
+                    <div className="interactive-content">
+                        <h3>{interactive.title}</h3>
+                        <p>{interactive.description}</p>
+                        <div className="test-stats">
+                            <div className="stat"><i className="far fa-clock"></i> {interactive.time}</div>
+                            <div className="stat"><i className="fas fa-star"></i> {interactive.difficulty}</div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Video Player Component with Error Handling
+        const VideoPlayer = ({ moduleId, title }) => {
+            const [videoError, setVideoError] = useState(false);
+           
+            // Updated with working YouTube video IDs
+            const getVideoId = (moduleId) => {
+                const videoIds = {
+                    tenali: '8iuBCfWQc1E', // Working Tenali Raman video
+                    honesty: 'SczhbM-nno0', // Working Honesty video
+                    sharing: '-iCTSWsur6Y', // Working Sharing video
+                    panchatantra: 'jutaxap6Ye0', // Working Panchatantra video
+                    dilemmas: 'ihFGQcFa22M', // Working Moral Dilemmas video
+                    leadership: '9MO1aY1xC80' // Working Leadership video
+                };
+                return videoIds[moduleId] || '8iuBCfWQc1E';
+            };
+
+            const handleVideoError = () => {
+                setVideoError(true);
+            };
+
+            return (
+                <div className="video-container zoom-in">
+                    {videoError ? (
+                        <div className="video-error">
+                            <i className="fas fa-exclamation-triangle"></i>
+                            <h3>Video Not Available</h3>
+                            <p>We're having trouble loading this video. Please try again later or contact your teacher.</p>
+                            <AnimatedButton
+                                type="secondary"
+                                onClick={() => setVideoError(false)}
+                                style={{marginTop: '1rem'}}
+                            >
+                                Try Again
+                            </AnimatedButton>
+                        </div>
+                    ) : (
+                        <iframe
+                            src={`https://www.youtube.com/embed/${getVideoId(moduleId)}?rel=0&modestbranding=1`}
+                            title={`${title} Story`}
+                            frameBorder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            onError={handleVideoError}
+                        ></iframe>
+                    )}
+                </div>
+            );
+        };
+
+        // Main App Component
+        const EthicsPlayApp = () => {
+            const [isLoggedIn, setIsLoggedIn] = useState(false);
+            const [currentUser, setCurrentUser] = useState(null);
+            const [currentView, setCurrentView] = useState('home');
+            const [currentModule, setCurrentModule] = useState(null);
+            const [currentPuzzle, setCurrentPuzzle] = useState(null);
+            const [currentRiddle, setCurrentRiddle] = useState(null);
+            const [currentInteractive, setCurrentInteractive] = useState(null);
+            const [activeTab, setActiveTab] = useState('primary');
+            const [showConfetti, setShowConfetti] = useState(false);
+            const [interactiveMode, setInteractiveMode] = useState(false);
+            const [userProgress, setUserProgress] = useState({
+                tenali: 60,
+                honesty: 30,
+                sharing: 20,
+                panchatantra: 40,
+                dilemmas: 70,
+                leadership: 50
+            });
+
+            const handleLogin = (user) => {
+                setCurrentUser(user);
+                setIsLoggedIn(true);
+                setCurrentView('home');
+            };
+
+            const handleLogout = () => {
+                setIsLoggedIn(false);
+                setCurrentUser(null);
+                setCurrentView('home');
+            };
+
+            const modules = {
+                primary: [
+                    {
+                        id: 'tenali',
+                        title: 'Tenali Raman Stories',
+                        description: 'Funny and wise tales of Tenali Ramakrishna that teach important values.',
+                        stories: '5 Stories',
+                        type: 'Videos',
+                        progress: userProgress.tenali,
+                        image: 'https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3'
+                    },
+                    {
+                        id: 'honesty',
+                        title: 'Honesty & Truthfulness',
+                        description: 'Learn why honesty is important through engaging stories and activities.',
+                        stories: '4 Stories',
+                        type: 'Videos',
+                        progress: userProgress.honesty,
+                        image: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3'
+                    },
+                    {
+                        id: 'sharing',
+                        title: 'Sharing & Caring',
+                        description: 'Discover the joy of sharing and caring for others through interactive lessons.',
+                        stories: '6 Stories',
+                        type: 'Videos',
+                        progress: userProgress.sharing,
+                        image: 'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?ixlib=rb-4.0.3'
+                    }
+                ],
+                secondary: [
+                    {
+                        id: 'panchatantra',
+                        title: 'Panchatantra Tales',
+                        description: 'Ancient Indian fables that teach valuable life lessons through animal characters.',
+                        stories: '8 Stories',
+                        type: 'Videos',
+                        progress: userProgress.panchatantra,
+                        image: 'https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3'
+                    },
+                    {
+                        id: 'dilemmas',
+                        title: 'Moral Dilemmas',
+                        description: 'Explore complex ethical situations and learn to make good decisions.',
+                        stories: '6 Scenarios',
+                        type: 'Puzzles',
+                        progress: userProgress.dilemmas,
+                        image: 'https://images.unsplash.com/photo-1589652717521-10c0d092dea9?ixlib=rb-4.0.3'
+                    },
+                    {
+                        id: 'leadership',
+                        title: 'Leadership & Responsibility',
+                        description: 'Learn what it takes to be a good leader and take responsibility for your actions.',
+                        stories: '5 Lessons',
+                        type: 'Videos',
+                        progress: userProgress.leadership,
+                        image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3'
+                    }
+                ]
+            };
+
+            const puzzles = [
+                {
+                    id: 'honest-finder',
+                    title: 'The Honest Finder',
+                    description: 'You find a wallet with money and ID. What would you do?',
+                    time: '5 min',
+                    difficulty: 'Easy'
+                },
+                {
+                    id: 'sharing-dilemma',
+                    title: 'Sharing Dilemma',
+                    description: 'You have only one candy but two friends. How do you decide?',
+                    time: '7 min',
+                    difficulty: 'Medium'
+                }
+            ];
+
+            const riddles = [
+                {
+                    id: 'two-guards',
+                    title: 'The Two Guards',
+                    description: 'One guard always tells the truth, one always lies. How do you find the right path?',
+                    time: '10 min',
+                    difficulty: 'Hard'
+                },
+                {
+                    id: 'lifeboat-dilemma',
+                    title: 'The Lifeboat Dilemma',
+                    description: 'There are 10 people but only room for 6 in the lifeboat. How do you decide?',
+                    time: '15 min',
+                    difficulty: 'Very Hard'
+                }
+            ];
+
+            const interactiveSessions = [
+                {
+                    id: 'drag-drop-ethics',
+                    title: 'Drag & Drop Ethics',
+                    description: 'Match ethical scenarios with the right choices in this interactive game.',
+                    time: '10 min',
+                    difficulty: 'Easy',
+                    icon: 'fas fa-hand-point-up'
+                },
+                {
+                    id: 'ethics-tictactoe',
+                    title: 'Ethics Tic-Tac-Toe',
+                    description: 'Play tic-tac-toe while learning about ethical decision making.',
+                    time: '15 min',
+                    difficulty: 'Medium',
+                    icon: 'fas fa-gamepad'
+                },
+                {
+                    id: 'role-play-scenarios',
+                    title: 'Role Play Scenarios',
+                    description: 'Act out different ethical scenarios and see the consequences.',
+                    time: '20 min',
+                    difficulty: 'Hard',
+                    icon: 'fas fa-theater-masks'
+                },
+                {
+                    id: 'school-kids-interaction',
+                    title: 'Interaction with School Kids',
+                    description: 'Watch real interactions with school children discussing ethical dilemmas.',
+                    time: '25 min',
+                    difficulty: 'Medium',
+                    icon: 'fas fa-users'
+                }
+            ];
+
+            const handleModuleClick = (moduleId) => {
+                setCurrentModule(moduleId);
+                setCurrentView('module-detail');
+            };
+
+            const handlePuzzleClick = (puzzleId) => {
+                setCurrentPuzzle(puzzleId);
+                setCurrentView('puzzle-detail');
+            };
+
+            const handleRiddleClick = (riddleId) => {
+                setCurrentRiddle(riddleId);
+                setCurrentView('riddle-detail');
+            };
+
+            const handleInteractiveClick = (interactiveId) => {
+                setCurrentInteractive(interactiveId);
+                setCurrentView('interactive-detail');
+            };
+
+            const handleBackToHome = () => {
+                setCurrentView('home');
+                setCurrentModule(null);
+                setCurrentPuzzle(null);
+                setCurrentRiddle(null);
+                setCurrentInteractive(null);
+            };
+
+            const handleBackToModules = () => {
+                setCurrentView('modules');
+                setCurrentModule(null);
+            };
+
+            const handleBackToPuzzles = () => {
+                setCurrentView('puzzles');
+                setCurrentPuzzle(null);
+            };
+
+            const handleBackToRiddles = () => {
+                setCurrentView('riddles');
+                setCurrentRiddle(null);
+            };
+
+            const handleBackToInteractive = () => {
+                setCurrentView('interactive');
+                setCurrentInteractive(null);
+            };
+
+            const handleQuizComplete = (score, total) => {
+                if (score === total) {
+                    setShowConfetti(true);
+                    setTimeout(() => setShowConfetti(false), 5000);
+                   
+                    // Update progress
+                    if (currentModule && userProgress[currentModule] < 100) {
+                        setUserProgress(prev => ({
+                            ...prev,
+                            [currentModule]: 100
+                        }));
+                    }
+                }
+            };
+
+            const handlePuzzleComplete = (isCorrect) => {
+                if (isCorrect) {
+                    setShowConfetti(true);
+                    setTimeout(() => setShowConfetti(false), 3000);
+                }
+            };
+
+            const handleInteractiveComplete = (isCorrect) => {
+                if (isCorrect) {
+                    setShowConfetti(true);
+                    setTimeout(() => setShowConfetti(false), 3000);
+                }
+            };
+
+            const renderHome = () => (
+                <div className="fade-in">
+                    <section className="hero">
+                        <CharacterAnimations interactiveMode={interactiveMode} />
+                        <div className="container">
+                            <h2 className="bounce-in">Welcome to Ethics Play, {currentUser?.name}!</h2>
+                            <p className="slide-up" style={{animationDelay: '200ms'}}>
+                                {currentUser?.grade === 'Teacher'
+                                    ? "Guide your students through fun ethical learning experiences."
+                                    : "Discover the wisdom of Tenali Ramakrishna, Panchatantra, and more through engaging videos, interactive puzzles, and exciting tests."
+                                }
+                            </p>
+                            <AnimatedButton
+                                size="large"
+                                onClick={() => setCurrentView('modules')}
+                                className="pulse"
+                                style={{animationDelay: '400ms'}}
+                            >
+                                Start Learning Now
+                            </AnimatedButton>
+                        </div>
+                    </section>
+                </div>
+            );
+
+            const renderModules = () => (
+                <div className="fade-in">
+                    <section className="modules-section" id="modules">
+                        <div className="section-title">
+                            <h2 className="slide-up">Learning Modules</h2>
+                        </div>
+                       
+                        <div className="tabs">
+                            <div
+                                className={`tab ${activeTab === 'primary' ? 'active' : ''}`}
+                                onClick={() => setActiveTab('primary')}
+                            >
+                                Primary (UKG - 4th)
+                            </div>
+                            <div
+                                className={`tab ${activeTab === 'secondary' ? 'active' : ''}`}
+                                onClick={() => setActiveTab('secondary')}
+                            >
+                                Secondary (5th - 8th)
+                            </div>
+                        </div>
+                       
+                        <div className="modules-grid">
+                            {modules[activeTab].map((module, index) => (
+                                <AnimatedModuleCard
+                                    key={module.id}
+                                    module={module}
+                                    onClick={handleModuleClick}
+                                    delay={index * 100}
+                                />
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Progress Section */}
+                    <section className="score-display zoom-in" id="progress">
+                        <h2>Your Learning Progress</h2>
+                        <div className="score-value rotate-in">{
+                            Math.round(Object.values(userProgress).reduce((a, b) => a + b, 0) / Object.values(userProgress).length)
+                        }%</div>
+                        <p>Keep learning to improve your score!</p>
+                        <div className="achievements">
+                            <FloatingAchievement icon="fas fa-star" title="Star Learner" delay={0} />
+                            <FloatingAchievement icon="fas fa-trophy" title="Quiz Master" delay={200} />
+                            <FloatingAchievement icon="fas fa-medal" title="Progress Champion" delay={400} />
+                        </div>
+                    </section>
+
+                    {/* Puzzles Section */}
+                    <section className="puzzles-section" id="puzzles">
+                        <div className="section-title">
+                            <h2 className="slide-up">Ethical Puzzles</h2>
+                        </div>
+                        {puzzles.map((puzzle, index) => (
+                            <PuzzleCard
+                                key={puzzle.id}
+                                puzzle={puzzle}
+                                onClick={handlePuzzleClick}
+                                delay={index * 100}
+                            />
+                        ))}
+                    </section>
+
+                    {/* Riddles Section */}
+                    <section className="riddles-section" id="riddles">
+                        <div className="section-title">
+                            <h2 className="slide-up">Ethical Riddles</h2>
+                        </div>
+                        {riddles.map((riddle, index) => (
+                            <RiddleCard
+                                key={riddle.id}
+                                riddle={riddle}
+                                onClick={handleRiddleClick}
+                                delay={index * 100}
+                            />
+                        ))}
+                    </section>
+
+                    {/* Interactive Section */}
+                    <section className="interactive-section" id="interactive">
+                        <div className="section-title">
+                            <h2 className="slide-up">Interactive Sessions</h2>
+                        </div>
+                        {interactiveSessions.map((interactive, index) => (
+                            <InteractiveCard
+                                key={interactive.id}
+                                interactive={interactive}
+                                onClick={handleInteractiveClick}
+                                delay={index * 100}
+                            />
+                        ))}
+                    </section>
+                </div>
+            );
+
+            const renderPuzzles = () => (
+                <div className="fade-in">
+                    <section className="puzzles-section" id="puzzles">
+                        <div className="section-title">
+                            <h2 className="slide-up">Ethical Puzzles</h2>
+                        </div>
+                        {puzzles.map((puzzle, index) => (
+                            <PuzzleCard
+                                key={puzzle.id}
+                                puzzle={puzzle}
+                                onClick={handlePuzzleClick}
+                                delay={index * 100}
+                            />
+                        ))}
+                    </section>
+                </div>
+            );
+
+            const renderRiddles = () => (
+                <div className="fade-in">
+                    <section className="riddles-section" id="riddles">
+                        <div className="section-title">
+                            <h2 className="slide-up">Ethical Riddles</h2>
+                        </div>
+                        {riddles.map((riddle, index) => (
+                            <RiddleCard
+                                key={riddle.id}
+                                riddle={riddle}
+                                onClick={handleRiddleClick}
+                                delay={index * 100}
+                            />
+                        ))}
+                    </section>
+                </div>
+            );
+
+            const renderInteractive = () => (
+                <div className="fade-in">
+                    <section className="interactive-section" id="interactive">
+                        <div className="section-title">
+                            <h2 className="slide-up">Interactive Sessions</h2>
+                        </div>
+                        {interactiveSessions.map((interactive, index) => (
+                            <InteractiveCard
+                                key={interactive.id}
+                                interactive={interactive}
+                                onClick={handleInteractiveClick}
+                                delay={index * 100}
+                            />
+                        ))}
+                    </section>
+                </div>
+            );
+
+            const renderModuleDetail = () => {
+                if (!currentModule) return null;
+
+                const allModules = [...modules.primary, ...modules.secondary];
+                const module = allModules.find(m => m.id === currentModule);
+
+                return (
+                    <div className="module-detail fade-in" style={{display: 'block'}}>
+                        <div className="module-header">
+                            <AnimatedButton
+                                type="secondary"
+                                onClick={handleBackToModules}
+                                className="back-btn"
+                            >
+                                <i className="fas fa-arrow-left"></i> Back to Modules
+                            </AnimatedButton>
+                            <h2 className="slide-up">{module.title}</h2>
+                        </div>
+                       
+                        <VideoPlayer moduleId={currentModule} title={module.title} />
+                       
+                        <QuizSection
+                            moduleId={currentModule}
+                            onComplete={handleQuizComplete}
+                        />
+                    </div>
+                );
+            };
+
+            const renderPuzzleDetail = () => {
+                if (!currentPuzzle) return null;
+
+                const puzzle = puzzles.find(p => p.id === currentPuzzle);
+
+                return (
+                    <div className="puzzle-detail fade-in" style={{display: 'block'}}>
+                        <div className="module-header">
+                            <AnimatedButton
+                                type="secondary"
+                                onClick={handleBackToPuzzles}
+                                className="back-btn"
+                            >
+                                <i className="fas fa-arrow-left"></i> Back to Puzzles
+                            </AnimatedButton>
+                            <h2 className="slide-up">{puzzle.title}</h2>
+                        </div>
+                       
+                        <div className="puzzle-description">
+                            <p>{getPuzzleDescription(currentPuzzle)}</p>
+                        </div>
+                       
+                        <PuzzleSection
+                            puzzleId={currentPuzzle}
+                            onComplete={handlePuzzleComplete}
+                        />
+                    </div>
+                );
+            };
+
+            const renderRiddleDetail = () => {
+                if (!currentRiddle) return null;
+
+                const riddle = riddles.find(r => r.id === currentRiddle);
+
+                return (
+                    <div className="riddle-detail fade-in" style={{display: 'block'}}>
+                        <div className="module-header">
+                            <AnimatedButton
+                                type="secondary"
+                                onClick={handleBackToRiddles}
+                                className="back-btn"
+                            >
+                                <i className="fas fa-arrow-left"></i> Back to Riddles
+                            </AnimatedButton>
+                            <h2 className="slide-up">{riddle.title}</h2>
+                        </div>
+                       
+                        <div className="riddle-description">
+                            <p>{getRiddleDescription(currentRiddle)}</p>
+                        </div>
+                       
+                        <RiddleSection riddleId={currentRiddle} />
+                    </div>
+                );
+            };
+
+            const renderInteractiveDetail = () => {
+                if (!currentInteractive) return null;
+
+                const interactive = interactiveSessions.find(i => i.id === currentInteractive);
+
+                return (
+                    <div className="interactive-detail fade-in" style={{display: 'block'}}>
+                        <div className="module-header">
+                            <AnimatedButton
+                                type="secondary"
+                                onClick={handleBackToInteractive}
+                                className="back-btn"
+                            >
+                                <i className="fas fa-arrow-left"></i> Back to Interactive
+                            </AnimatedButton>
+                            <h2 className="slide-up">{interactive.title}</h2>
+                        </div>
+                       
+                        <div className="interactive-description">
+                            <p>{getInteractiveDescription(currentInteractive)}</p>
+                        </div>
+                       
+                        <InteractiveSession
+                            sessionId={currentInteractive}
+                            onComplete={handleInteractiveComplete}
+                        />
+                    </div>
+                );
+            };
+
+            const getPuzzleDescription = (puzzleId) => {
+                const descriptions = {
+                    'honest-finder': "You're walking home from school and find a wallet on the ground. You open it and see it contains ₹500 and an ID card with the owner's name and address. What would you do in this situation?",
+                    'sharing-dilemma': "You have one piece of your favorite candy, but two of your friends are with you and both want it. How do you handle this situation fairly?"
+                };
+                return descriptions[puzzleId] || "Solve this ethical puzzle!";
+            };
+
+            const getRiddleDescription = (riddleId) => {
+                const descriptions = {
+                    'two-guards': "You come to a fork in the road. One path leads to safety, the other to danger. There are two guards - one always tells the truth, and one always lies. You don't know which is which. You can ask one guard one question to figure out which path is safe. What question do you ask?",
+                    'lifeboat-dilemma': "A ship is sinking, and there are 10 people but only room for 6 in the lifeboat. The people are: a doctor, a teacher, a scientist, a farmer, a construction worker, a chef, a musician, an artist, a child, and an elderly person. How do you decide who gets a spot in the lifeboat?"
+                };
+                return descriptions[riddleId] || "Solve this challenging riddle!";
+            };
+
+            const getInteractiveDescription = (interactiveId) => {
+                const descriptions = {
+                    'drag-drop-ethics': "In this interactive session, you'll match ethical scenarios with appropriate responses. Drag the scenarios to the correct solution boxes to complete the activity.",
+                    'ethics-tictactoe': "Play a game of tic-tac-toe where each square contains an ethical question. Answer correctly to claim the square!",
+                    'role-play-scenarios': "Choose a character and act out different ethical scenarios. See how your decisions affect the outcome of the story.",
+                    'school-kids-interaction': "Watch real interactions with school children as they discuss and solve ethical dilemmas. Learn from their perspectives and thought processes."
+                };
+                return descriptions[interactiveId] || "Enjoy this interactive session!";
+            };
+
+            if (!isLoggedIn) {
+                return <LoginPage onLogin={handleLogin} />;
+            }
+
+            return (
+                <>
+                    {showConfetti && <Confetti />}
+                    <InteractiveAnimations />
+                   
+                    <header>
+                        <div className="container">
+                            <div className="header-content">
+                                <div className="logo" onClick={handleBackToHome}>
+                                    <img src="https://thumbs.dreamstime.com/b/monkey-riding-elephant-back-cute-cartoon-characters-funny-ape-mascot-smiling-game-book-personages-portrait-mammal-297385456.jpg" alt="Ethics Play Logo" className="logo-img" />
+                                    <h1>Ethics Play</h1>
+                                </div>
+                                <div className="nav-links">
+                                    <a href="#" className={currentView === 'home' ? 'active' : ''} onClick={(e) => { e.preventDefault(); setCurrentView('home'); }}>Home</a>
+                                    <a href="#modules" className={currentView === 'modules' ? 'active' : ''} onClick={(e) => { e.preventDefault(); setCurrentView('modules'); }}>Modules</a>
+                                    <a href="#puzzles" className={currentView === 'puzzles' ? 'active' : ''} onClick={(e) => { e.preventDefault(); setCurrentView('puzzles'); }}>Puzzles</a>
+                                    <a href="#riddles" className={currentView === 'riddles' ? 'active' : ''} onClick={(e) => { e.preventDefault(); setCurrentView('riddles'); }}>Riddles</a>
+                                    <a href="#interactive" className={currentView === 'interactive' ? 'active' : ''} onClick={(e) => { e.preventDefault(); setCurrentView('interactive'); }}>Interactive</a>
+                                    <a href="#progress">Progress</a>
+                                </div>
+                                <div className="user-profile" onClick={handleLogout} title="Click to logout">
+                                    <img src={`https://i.pravatar.cc/150?img=${currentUser?.registerNumber || '12'}`} alt="Student Avatar" />
+                                    <span>{currentUser?.name}</span>
+                                    <i className="fas fa-sign-out-alt" style={{marginLeft: '10px'}}></i>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div className="container">
+                        {currentView === 'home' && renderHome()}
+                        {currentView === 'modules' && renderModules()}
+                        {currentView === 'puzzles' && renderPuzzles()}
+                        {currentView === 'riddles' && renderRiddles()}
+                        {currentView === 'interactive' && renderInteractive()}
+                        {currentView === 'module-detail' && renderModuleDetail()}
+                        {currentView === 'puzzle-detail' && renderPuzzleDetail()}
+                        {currentView === 'riddle-detail' && renderRiddleDetail()}
+                        {currentView === 'interactive-detail' && renderInteractiveDetail()}
+                    </div>
+
+                    <footer className="fade-in">
+                        <div className="container">
+                            <p>Ethics Play - Ethics Learning Platform &copy; 2023</p>
+                            <p>Learning values through stories, puzzles, and fun activities</p>
+                        </div>
+                    </footer>
+                </>
+            );
+        };
+
+        // Quiz Section Component
+        const QuizSection = ({ moduleId, onComplete }) => {
+            const [selectedOptions, setSelectedOptions] = useState({});
+            const [showResults, setShowResults] = useState(false);
+            const [score, setScore] = useState(0);
+
+            const questions = {
+                tenali: [
+                    {
+                        id: 1,
+                        question: "What was the main problem in the story?",
+                        options: [
+                            { id: 'a', text: "Tenali was hungry", correct: false },
+                            { id: 'b', text: "The king was being unfair to the farmers", correct: true },
+                            { id: 'c', text: "There was no food in the kingdom", correct: false },
+                            { id: 'd', text: "Tenali wanted to become a minister", correct: false }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        question: "How did Tenali Raman solve the problem?",
+                        options: [
+                            { id: 'a', text: "He fought with the king", correct: false },
+                            { id: 'b', text: "He asked for help from other ministers", correct: false },
+                            { id: 'c', text: "He used a clever story to make the king understand", correct: true },
+                            { id: 'd', text: "He ignored the problem", correct: false }
+                        ]
+                    },
+                    {
+                        id: 3,
+                        question: "What is the moral of this story?",
+                        options: [
+                            { id: 'a', text: "Kings are always right", correct: false },
+                            { id: 'b', text: "It's good to be selfish", correct: false },
+                            { id: 'c', text: "Farming is not important", correct: false },
+                            { id: 'd', text: "Wisdom and clever thinking can solve problems", correct: true }
+                        ]
+                    }
+                ],
+                honesty: [
+                    {
+                        id: 1,
+                        question: "What is the main message of the story?",
+                        options: [
+                            { id: 'a', text: "It's okay to lie sometimes", correct: false },
+                            { id: 'b', text: "Honesty is always the best policy", correct: true },
+                            { id: 'c', text: "Lying can help you get what you want", correct: false },
+                            { id: 'd', text: "Only be honest with your friends", correct: false }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        question: "What happens when the character lies in the story?",
+                        options: [
+                            { id: 'a', text: "They get rewarded", correct: false },
+                            { id: 'b', text: "Nobody finds out", correct: false },
+                            { id: 'c', text: "They face consequences and lose trust", correct: true },
+                            { id: 'd', text: "They become more popular", correct: false }
+                        ]
+                    }
+                ],
+                sharing: [
+                    {
+                        id: 1,
+                        question: "What is the main lesson about sharing in the story?",
+                        options: [
+                            { id: 'a', text: "Sharing means giving away everything you have", correct: false },
+                            { id: 'b', text: "Sharing brings happiness to everyone", correct: true },
+                            { id: 'c', text: "You should only share with people who can give you something back", correct: false },
+                            { id: 'd', text: "Sharing is not important", correct: false }
+                        ]
+                    }
+                ],
+                panchatantra: [
+                    {
+                        id: 1,
+                        question: "What is the main theme of Panchatantra tales?",
+                        options: [
+                            { id: 'a', text: "Teaching life lessons through animal stories", correct: true },
+                            { id: 'b', text: "Describing historical events", correct: false },
+                            { id: 'c', text: "Explaining scientific concepts", correct: false },
+                            { id: 'd', text: "Telling jokes and funny stories", correct: false }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        question: "What do the animal characters in Panchatantra represent?",
+                        options: [
+                            { id: 'a', text: "Different human qualities and behaviors", correct: true },
+                            { id: 'b', text: "Actual animals in the forest", correct: false },
+                            { id: 'c', text: "Gods and goddesses", correct: false },
+                            { id: 'd', text: "Planets and stars", correct: false }
+                        ]
+                    }
+                ],
+                leadership: [
+                    {
+                        id: 1,
+                        question: "What is the most important quality of a good leader?",
+                        options: [
+                            { id: 'a', text: "Taking responsibility for their actions", correct: true },
+                            { id: 'b', text: "Being the strongest person", correct: false },
+                            { id: 'c', text: "Having the most money", correct: false },
+                            { id: 'd', text: "Always being right", correct: false }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        question: "How does a good leader handle mistakes?",
+                        options: [
+                            { id: 'a', text: "Blames others for the mistakes", correct: false },
+                            { id: 'b', text: "Takes responsibility and learns from them", correct: true },
+                            { id: 'c', text: "Ignores the mistakes", correct: false },
+                            { id: 'd', text: "Hides the mistakes from others", correct: false }
+                        ]
+                    }
+                ]
+            };
+
+            const moduleQuestions = questions[moduleId] || questions.tenali;
+
+            const handleOptionSelect = (questionId, optionId) => {
+                setSelectedOptions(prev => ({
+                    ...prev,
+                    [questionId]: optionId
+                }));
+            };
+
+            const handleSubmit = () => {
+                let correctAnswers = 0;
+                moduleQuestions.forEach(question => {
+                    const selectedOption = question.options.find(opt => opt.id === selectedOptions[question.id]);
+                    if (selectedOption && selectedOption.correct) {
+                        correctAnswers++;
+                    }
+                });
+               
+                setScore(correctAnswers);
+                setShowResults(true);
+                if (onComplete) {
+                    onComplete(correctAnswers, moduleQuestions.length);
+                }
+            };
+
+            return (
+                <div className="quiz-section">
+                    <h3 className="slide-up">Test Your Understanding</h3>
+                    <p className="fade-in">Answer these questions based on the video you just watched:</p>
+                   
+                    {moduleQuestions.map((question, index) => (
+                        <div key={question.id} className="quiz-question slide-up" style={{animationDelay: `${index * 100}ms`}}>
+                            <h4>{question.id}. {question.question}</h4>
+                            <div className="options">
+                                {question.options.map(option => (
+                                    <div
+                                        key={option.id}
+                                        className={`option ${
+                                            selectedOptions[question.id] === option.id ? 'selected' : ''
+                                        } ${
+                                            showResults ? (option.correct ? 'correct' : (selectedOptions[question.id] === option.id ? 'incorrect' : '')) : ''
+                                        }`}
+                                        onClick={() => !showResults && handleOptionSelect(question.id, option.id)}
+                                    >
+                                        <span>{option.text}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                   
+                    {!showResults && (
+                        <AnimatedButton
+                            onClick={handleSubmit}
+                            className="submit-quiz pulse"
+                        >
+                            Submit Answers
+                        </AnimatedButton>
+                    )}
+                   
+                    {showResults && (
+                        <div className="quiz-result zoom-in" style={{display: 'block'}}>
+                            <h3>Quiz Results</h3>
+                            <div className="result-score bounce-in">{score}/{moduleQuestions.length}</div>
+                            <p>
+                                {score === moduleQuestions.length
+                                    ? "Excellent! You got all answers correct! 🎉"
+                                    : score >= moduleQuestions.length / 2
+                                    ? "Good job! You're getting there! 👍"
+                                    : "Keep practicing to improve your score! 💪"
+                                }
+                            </p>
+                            <AnimatedButton type="secondary">
+                                Back to Modules
+                            </AnimatedButton>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // Puzzle Section Component
+        const PuzzleSection = ({ puzzleId, onComplete }) => {
+            const [selectedOption, setSelectedOption] = useState(null);
+            const [showResult, setShowResult] = useState(false);
+
+            const puzzleData = {
+                'honest-finder': {
+                    options: [
+                        { id: 'a', text: "Keep the money and throw away the wallet", correct: false },
+                        { id: 'b', text: "Keep the money but return the wallet with the ID", correct: false },
+                        { id: 'c', text: "Return the entire wallet with all contents to the owner", correct: true },
+                        { id: 'd', text: "Ask for a reward before returning the wallet", correct: false }
+                    ],
+                    correctMessage: "Excellent! Returning the entire wallet shows honesty and respect for others' property.",
+                    incorrectMessage: "The most ethical choice is to return the entire wallet with all contents to the owner."
+                },
+                'sharing-dilemma': {
+                    options: [
+                        { id: 'a', text: "Eat it quickly yourself so no one gets it", correct: false },
+                        { id: 'b', text: "Give it to the friend you like more", correct: false },
+                        { id: 'c', text: "Split it into three equal pieces so everyone gets some", correct: true },
+                        { id: 'd', text: "Make your friends compete for it", correct: false }
+                    ],
+                    correctMessage: "Great choice! Sharing equally shows fairness and consideration for both friends' feelings.",
+                    incorrectMessage: "The fairest solution is to split the candy equally among all three of you."
+                }
+            };
+
+            const puzzle = puzzleData[puzzleId] || puzzleData['honest-finder'];
+
+            const handleOptionSelect = (optionId) => {
+                setSelectedOption(optionId);
+            };
+
+            const handleSubmit = () => {
+                const isCorrect = puzzle.options.find(opt => opt.id === selectedOption)?.correct || false;
+                setShowResult(true);
+                if (onComplete) {
+                    onComplete(isCorrect);
+                }
+            };
+
+            return (
+                <div className="quiz-section">
+                    <h3 className="slide-up">What Would You Do?</h3>
+                   
+                    <div className="puzzle-options">
+                        {puzzle.options.map((option, index) => (
+                            <div
+                                key={option.id}
+                                className={`puzzle-option slide-up ${
+                                    selectedOption === option.id ? 'selected' : ''
+                                } ${
+                                    showResult ? (option.correct ? 'correct' : (selectedOption === option.id ? 'incorrect' : '')) : ''
+                                }`}
+                                style={{animationDelay: `${index * 100}ms`}}
+                                onClick={() => !showResult && handleOptionSelect(option.id)}
+                            >
+                                <span>{option.text}</span>
+                            </div>
+                        ))}
+                    </div>
+                   
+                    {!showResult && (
+                        <AnimatedButton
+                            onClick={handleSubmit}
+                            className="submit-quiz pulse"
+                            disabled={!selectedOption}
+                        >
+                            Submit Answer
+                        </AnimatedButton>
+                    )}
+                   
+                    {showResult && (
+                        <div className="puzzle-result zoom-in" style={{display: 'block'}}>
+                            <h3>Puzzle Result</h3>
+                            <div className="result-score bounce-in">
+                                {puzzle.options.find(opt => opt.id === selectedOption)?.correct ? "Correct! 🎉" : "Think Again! 💭"}
+                            </div>
+                            <p>
+                                {puzzle.options.find(opt => opt.id === selectedOption)?.correct
+                                    ? puzzle.correctMessage
+                                    : puzzle.incorrectMessage
+                                }
+                            </p>
+                            <AnimatedButton type="secondary">
+                                Back to Puzzles
+                            </AnimatedButton>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // Riddle Section Component
+        const RiddleSection = ({ riddleId }) => {
+            const [showSolution, setShowSolution] = useState(false);
+
+            const riddleData = {
+                'two-guards': {
+                    solution: `Ask either guard: "If I asked the other guard which path is safe, what would they say?" Then take the opposite path.
+
+Explanation: The truth-teller would truthfully tell you the liar's false answer. The liar would lie about what the truth-teller would say. In both cases, you'll get the wrong path as the answer, so you should take the opposite path.`
+                },
+                'lifeboat-dilemma': {
+                    solution: `There's no single "correct" answer to this ethical dilemma, but here are some approaches:
+
+• Utilitarian approach: Save those who can contribute most to society's survival and rebuilding
+• Lifeboat ethics: Save those with the best chance of survival (younger, healthier individuals)
+• Fairness approach: Draw lots randomly so everyone has an equal chance
+• Vulnerability approach: Protect the most vulnerable (children, elderly)
+
+This dilemma highlights how different ethical frameworks can lead to different decisions, and there's often no perfect solution in real ethical dilemmas.`
+                }
+            };
+
+            const riddle = riddleData[riddleId] || riddleData['two-guards'];
+
+            return (
+                <div className="solution-section">
+                    <AnimatedButton
+                        onClick={() => setShowSolution(!showSolution)}
+                        className="solution-btn"
+                    >
+                        {showSolution ? 'Hide Solution' : 'Show Solution'}
+                    </AnimatedButton>
+                   
+                    {showSolution && (
+                        <div className="solution zoom-in" style={{display: 'block'}}>
+                            <p style={{whiteSpace: 'pre-line'}}>{riddle.solution}</p>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // Interactive Session Component
+        const InteractiveSession = ({ sessionId, onComplete }) => {
+            const [gameState, setGameState] = useState('playing');
+            const [board, setBoard] = useState(Array(9).fill(null));
+            const [isXNext, setIsXNext] = useState(true);
+            const [draggedItem, setDraggedItem] = useState(null);
+            const [dropZones, setDropZones] = useState({
+                zone1: null,
+                zone2: null,
+                zone3: null
+            });
+
+            const handleDragStart = (e, item) => {
+                setDraggedItem(item);
+                e.dataTransfer.setData('text/plain', item);
+            };
+
+            const handleDragOver = (e) => {
+                e.preventDefault();
+            };
+
+            const handleDrop = (e, zoneId) => {
+                e.preventDefault();
+                if (draggedItem) {
+                    setDropZones(prev => ({
+                        ...prev,
+                        [zoneId]: draggedItem
+                    }));
+                    setDraggedItem(null);
+                }
+            };
+
+            const handleCellClick = (index) => {
+                if (board[index] || gameState !== 'playing') return;
+               
+                const newBoard = [...board];
+                newBoard[index] = isXNext ? 'X' : 'O';
+                setBoard(newBoard);
+                setIsXNext(!isXNext);
+               
+                // Check for winner
+                const winner = calculateWinner(newBoard);
+                if (winner) {
+                    setGameState('won');
+                    if (onComplete) onComplete(true);
+                } else if (newBoard.every(cell => cell !== null)) {
+                    setGameState('draw');
+                }
+            };
+
+            const calculateWinner = (squares) => {
+                const lines = [
+                    [0, 1, 2],
+                    [3, 4, 5],
+                    [6, 7, 8],
+                    [0, 3, 6],
+                    [1, 4, 7],
+                    [2, 5, 8],
+                    [0, 4, 8],
+                    [2, 4, 6],
+                ];
+                for (let i = 0; i < lines.length; i++) {
+                    const [a, b, c] = lines[i];
+                    if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
+                        return squares[a];
+                    }
+                }
+                return null;
+            };
+
+            const resetGame = () => {
+                setBoard(Array(9).fill(null));
+                setIsXNext(true);
+                setGameState('playing');
+            };
+
+            const resetDragDrop = () => {
+                setDropZones({
+                    zone1: null,
+                    zone2: null,
+                    zone3: null
+                });
+            };
+
+            const checkDragDropAnswers = () => {
+                // Simple validation - in a real app, this would check against correct answers
+                const allFilled = Object.values(dropZones).every(zone => zone !== null);
+                if (allFilled) {
+                    if (onComplete) onComplete(true);
+                    return true;
+                }
+                return false;
+            };
+
+            const renderTicTacToe = () => (
+                <div className="interactive-game">
+                    <h3>Ethics Tic-Tac-Toe</h3>
+                    <p>Answer ethical questions to claim squares. Get three in a row to win!</p>
+                   
+                    <div className="game-area">
+                        <div className="game-status">
+                            {gameState === 'playing' ? (
+                                `Next player: ${isXNext ? 'X' : 'O'}`
+                            ) : gameState === 'won' ? (
+                                `Winner: ${isXNext ? 'O' : 'X'}!`
+                            ) : (
+                                "It's a draw!"
+                            )}
+                        </div>
+                       
+                        <div className="game-board">
+                            {board.map((cell, index) => (
+                                <div
+                                    key={index}
+                                    className={`game-cell ${cell ? 'selected' : ''}`}
+                                    onClick={() => handleCellClick(index)}
+                                >
+                                    {cell}
+                                </div>
+                            ))}
+                        </div>
+                       
+                        <div className="game-controls">
+                            <AnimatedButton onClick={resetGame}>
+                                Restart Game
+                            </AnimatedButton>
+                        </div>
+                    </div>
+                </div>
+            );
+
+            const renderDragDrop = () => (
+                <div className="interactive-game">
+                    <h3>Drag & Drop Ethics</h3>
+                    <p>Drag the ethical scenarios to the correct solution boxes.</p>
+                   
+                    <div className="drag-drop-area">
+                        <div className="drag-container">
+                            <h4>Scenarios</h4>
+                            <div
+                                className="drag-item"
+                                draggable
+                                onDragStart={(e) => handleDragStart(e, "Finding a lost wallet")}
+                            >
+                                Finding a lost wallet
+                            </div>
+                            <div
+                                className="drag-item"
+                                draggable
+                                onDragStart={(e) => handleDragStart(e, "Seeing someone cheat on a test")}
+                            >
+                                Seeing someone cheat on a test
+                            </div>
+                            <div
+                                className="drag-item"
+                                draggable
+                                onDragStart={(e) => handleDragStart(e, "Having extra candy to share")}
+                            >
+                                Having extra candy to share
+                            </div>
+                        </div>
+                       
+                        <div className="drop-container">
+                            <h4>Solutions</h4>
+                            <div
+                                className={`drop-zone ${dropZones.zone1 ? 'correct' : ''}`}
+                                onDragOver={handleDragOver}
+                                onDrop={(e) => handleDrop(e, 'zone1')}
+                            >
+                                {dropZones.zone1 || "Drop scenario here"}
+                            </div>
+                            <div
+                                className={`drop-zone ${dropZones.zone2 ? 'correct' : ''}`}
+                                onDragOver={handleDragOver}
+                                onDrop={(e) => handleDrop(e, 'zone2')}
+                            >
+                                {dropZones.zone2 || "Drop scenario here"}
+                            </div>
+                            <div
+                                className={`drop-zone ${dropZones.zone3 ? 'correct' : ''}`}
+                                onDragOver={handleDragOver}
+                                onDrop={(e) => handleDrop(e, 'zone3')}
+                            >
+                                {dropZones.zone3 || "Drop scenario here"}
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div className="game-controls">
+                        <AnimatedButton onClick={checkDragDropAnswers}>
+                            Check Answers
+                        </AnimatedButton>
+                        <AnimatedButton type="secondary" onClick={resetDragDrop}>
+                            Reset
+                        </AnimatedButton>
+                    </div>
+                </div>
+            );
+
+            const renderRolePlay = () => (
+                <div className="interactive-session">
+                    <div className="session-header">
+                        <div className="session-icon">
+                            <i className="fas fa-theater-masks"></i>
+                        </div>
+                        <h3>Role Play Scenarios</h3>
+                    </div>
+                   
+                    <div className="session-content">
+                        <p>Choose a character and act out different ethical scenarios. See how your decisions affect the outcome of the story.</p>
+                       
+                        <div className="session-actions">
+                            <AnimatedButton>
+                                <i className="fas fa-user"></i> Play as Student
+                            </AnimatedButton>
+                            <AnimatedButton>
+                                <i className="fas fa-user-tie"></i> Play as Teacher
+                            </AnimatedButton>
+                            <AnimatedButton>
+                                <i className="fas fa-user-friends"></i> Play as Friend
+                            </AnimatedButton>
+                        </div>
+                    </div>
+                </div>
+            );
+
+            const renderSchoolKidsInteraction = () => (
+                <div className="interactive-game">
+                    <h3>Interaction with School Kids</h3>
+                    <p>Watch real interactions with school children discussing ethical dilemmas and sharing their perspectives.</p>
+                   
+                    {/* Updated Video Player with your YouTube link and timestamp */}
+                    <div className="video-container zoom-in">
+                        <iframe
+                            src="https://www.youtube.com/embed/nTLfChhjJb8?start=85"
+                            title="Kids Ethics Discussion"
+                            frameBorder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen>
+                        </iframe>
+                    </div>
+                   
+                    <div className="terminology">
+                        <h4><i className="fas fa-info-circle"></i> Video Information</h4>
+                        <p>This video "<strong>Kids Talk About Honesty</strong>" starts at <strong>1 minute 25 seconds</strong> to show children discussing the importance of honesty and truthfulness in their daily lives.</p>
+                    </div>
+                   
+                    <div className="discussion-section">
+                        <h4>Discussion Questions</h4>
+                       
+                        <div className="discussion-question">
+                            <h4>What did you notice about how the children defined honesty?</h4>
+                            <div className="discussion-answers">
+                                <div className="discussion-answer">
+                                    <p><strong>Observation 1:</strong> "The children had a clear understanding that honesty means telling the truth even when it's difficult."</p>
+                                </div>
+                                <div className="discussion-answer">
+                                    <p><strong>Observation 2:</strong> "They mentioned that being honest helps build trust with friends and family."</p>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div className="discussion-question">
+                            <h4>Have you ever been in a similar situation where you had to choose between being honest or not?</h4>
+                            <div className="discussion-answers">
+                                <div className="discussion-answer">
+                                    <p><strong>Student Reflection:</strong> "Like the children in the video, I remember times when I had to decide whether to tell the truth about breaking something or taking something that wasn't mine."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="discussion-question">
+                            <h4>Why do you think the children felt honesty was important?</h4>
+                            <div className="discussion-answers">
+                                <div className="discussion-answer">
+                                    <p><strong>Analysis:</strong> "The children understood that honesty creates better relationships and prevents problems from getting bigger."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div className="quiz-section">
+                        <h4>Reflection Activity</h4>
+                        <div className="quiz-question">
+                            <h4>Based on the children's discussion, what is the most important reason to be honest?</h4>
+                            <div className="options">
+                                <div className="option">
+                                    <span>To avoid getting punished</span>
+                                </div>
+                                <div className="option">
+                                    <span>To build trust and maintain good relationships</span>
+                                </div>
+                                <div className="option">
+                                    <span>Because teachers and parents tell us to</span>
+                                </div>
+                                <div className="option">
+                                    <span>It makes us feel superior to others</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="quiz-question">
+                            <h4>What did the children say about how it feels when someone is dishonest with them?</h4>
+                            <div className="options">
+                                <div className="option">
+                                    <span>They don't really care</span>
+                                </div>
+                                <div className="option">
+                                    <span>It makes them feel hurt and less trusting</span>
+                                </div>
+                                <div className="option">
+                                    <span>They think it's funny</span>
+                                </div>
+                                <div className="option">
+                                    <span>They want to be dishonest back</span>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <AnimatedButton
+                            onClick={() => onComplete && onComplete(true)}
+                            className="submit-quiz"
+                        >
+                            Complete Activity
+                        </AnimatedButton>
+                    </div>
+                </div>
+            );
+
+            switch(sessionId) {
+                case 'ethics-tictactoe':
+                    return renderTicTacToe();
+                case 'drag-drop-ethics':
+                    return renderDragDrop();
+                case 'role-play-scenarios':
+                    return renderRolePlay();
+                case 'school-kids-interaction':
+                    return renderSchoolKidsInteraction();
+                default:
+                    return renderTicTacToe();
+            }
+        };
+
+        // Render the app
+        ReactDOM.render(<EthicsPlayApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>
